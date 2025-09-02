@@ -1,13 +1,6 @@
-# Vue.js Boilerplate
+# Powerschool Report Card
 
-A simple Vue.js 3 application boilerplate built with Vite.
-
-## Features
-
-- Vue 3 with Composition API support
-- Vite for fast development and building
-- Simple component structure
-- Basic styling included
+Upload a Powerschool data file (\*.mime) to view and save a report card.
 
 ## Getting Started
 
@@ -19,6 +12,7 @@ A simple Vue.js 3 application boilerplate built with Vite.
 ### Installation
 
 1. Install dependencies:
+
 ```bash
 npm install
 ```
@@ -26,6 +20,7 @@ npm install
 ### Development
 
 Run the development server:
+
 ```bash
 npm run dev
 ```
@@ -35,6 +30,7 @@ The application will be available at `http://localhost:5173`
 ### Building
 
 Build for production:
+
 ```bash
 npm run build
 ```
@@ -42,6 +38,7 @@ npm run build
 ### Preview
 
 Preview the production build:
+
 ```bash
 npm run preview
 ```

@@ -10,6 +10,27 @@
         <h2>Student Info</h2>
         <p>{{ studentInfo.Name.FirstName }} {{ studentInfo.Name.LastName }}</p>
 
+        <div v-for="(term, index) in courseHistory.Term" :key="index">
+          <h3>{{ term.TermInfoData.SchoolYear }}</h3>
+          <div v-for="(course, indexY) in term.Courses.Course" :key="indexY">
+            <p>
+              {{ course.SchoolCourseInfoData.CourseTitle }}
+            </p>
+
+            <p>
+              Days absent:
+              {{ course.MarkingPeriods?.MarkingPeriod?.DaysAbsent }}
+            </p>
+            <p>
+              {{ course.MarkingPeriods?.MarkingPeriod.MarkData.Letter }}
+              ({{ course.MarkingPeriods?.MarkingPeriod.MarkData.Perentage }}),
+              {{ course.MarkingPeriods?.MarkingPeriod.MarkData.Narrative }}
+            </p>
+
+            <hr />
+          </div>
+        </div>
+
         <h2>Parsed Data:</h2>
         <table class="data-table">
           <thead>
@@ -19,7 +40,7 @@
             </tr>
           </thead>
           <tbody>
-            <tr v-for="(value, key) in flattenedData" :key="key">
+            <tr v-for="(value, key) in outline" :key="key">
               <td>{{ key }}</td>
               <td>{{ value }}</td>
             </tr>
@@ -42,6 +63,7 @@ export default {
       parsedData: {},
       studentInfo: {},
       courseHistory: {},
+      outline: [],
       loading: true,
       error: null,
     };
@@ -49,14 +71,6 @@ export default {
   computed: {
     flattenedData() {
       return this.flattenObject(this.parsedData);
-    },
-    outline() {
-      return false;
-      // Return array of courses
-      //   return this.courseHistory[0].Courses.Course.map(item => (
-      //     id: item.SchoolCourseInfoData.CourseCode,
-      //     title: item.SchoolCourseInfoData.item.CourseTitle,
-      // );
     },
   },
   methods: {
@@ -113,11 +127,18 @@ export default {
 
       this.courseHistory =
         this.parsedData.StudentRecordExchangeData.StudentAcademicRecord
-          .CourseHistory.Term[0].Courses.Course || {};
+          .CourseHistory || {};
 
-      // Course hsitory
-      console.log("course history");
+      // this.outline = this.courseHistory?.map((item) => ({
+      //   code: item?.SchoolCourseInfoData?.CourseCode,
+      //   title: item?.SchoolCourseInfoData?.CourseTitle,
+      // }));
+
+      console.log("courseHistory");
       console.log(this.courseHistory);
+
+      // console.log("parsedData");
+      // console.log(this.parsedData);
 
       this.loading = false;
     } catch (err) {
