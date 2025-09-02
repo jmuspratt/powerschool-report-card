@@ -8,7 +8,7 @@
       <div v-else-if="error" class="error">Error: {{ error }}</div>
       <div v-else>
         <h2>Student Info</h2>
-        <p>{{ studentInfo.Name.FirstName }} {{ studentInfo.Name.LastName }}</p>
+        <p>{{ displayData.student }}</p>
 
         <div v-for="(term, index) in courseHistory.Term" :key="index">
           <h3>{{ term.TermInfoData.SchoolYear }}</h3>
@@ -27,25 +27,14 @@
               {{ course.MarkingPeriods?.MarkingPeriod.MarkData.Narrative }}
             </p>
 
+            <p>
+              {{ course.SIF_ExtendedElements.SIF_ExtendedElement[2] }},
+              {{ course.SIF_ExtendedElements.SIF_ExtendedElement[3] }}
+            </p>
+
             <hr />
           </div>
         </div>
-
-        <h2>Parsed Data:</h2>
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Key</th>
-              <th>Value</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="(value, key) in outline" :key="key">
-              <td>{{ key }}</td>
-              <td>{{ value }}</td>
-            </tr>
-          </tbody>
-        </table>
       </div>
     </main>
   </div>
@@ -63,7 +52,7 @@ export default {
       parsedData: {},
       studentInfo: {},
       courseHistory: {},
-      outline: [],
+      displayData: {},
       loading: true,
       error: null,
     };
@@ -129,13 +118,24 @@ export default {
         this.parsedData.StudentRecordExchangeData.StudentAcademicRecord
           .CourseHistory || {};
 
-      // this.outline = this.courseHistory?.map((item) => ({
-      //   code: item?.SchoolCourseInfoData?.CourseCode,
-      //   title: item?.SchoolCourseInfoData?.CourseTitle,
-      // }));
-
       console.log("courseHistory");
       console.log(this.courseHistory);
+
+      const terms = ["Q1", "Q2", "Q3", "Q4", "Y1"];
+
+      const grades = this.courseHistory.Term?.[0]?.Courses?.Course?.map(
+        (course) => ({
+          title: course.SchoolCourseInfoData.CourseTitle,
+          grade: course.MarkingPeriods?.MarkingPeriod.MarkData.Letter,
+          percentage: course.MarkingPeriods?.MarkingPeriod.MarkData.Perentage,
+          narrative: course.MarkingPeriods?.MarkingPeriod.MarkData.Narrative,
+        })
+      );
+
+      this.displayData = {
+        student: `${this.studentInfo.Name.FirstName} ${this.studentInfo.Name.LastName}`,
+        grades,
+      };
 
       // console.log("parsedData");
       // console.log(this.parsedData);
